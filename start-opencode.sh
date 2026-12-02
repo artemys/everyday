@@ -57,6 +57,9 @@ with sync_playwright() as p:
     page = context.pages[0] if context.pages else context.new_page()
     page.goto(url, wait_until="domcontentloaded")
 
+    print("\nChrome est ouvert. Si une page SSO apparaît, termine la connexion dans Chrome.")
+    input("Quand la page avec le bouton de lancement est visible, appuie sur Entrée… ")
+
     page.get_by_role("button", name=launch_button, exact=True).click()
     env = page.locator("h4", has_text=environment_title).locator(
         f"xpath=ancestor::div[.//button[normalize-space()='{start_button}']][1]"
