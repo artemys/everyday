@@ -5,9 +5,10 @@ Sur le Mac du travail :
 ```zsh
 chmod +x start-opencode.sh
 python3 -m pip install --user playwright
-python3 -m playwright install chromium
 ./start-opencode.sh
 ```
+
+Il ne faut pas lancer `python3 -m playwright install chromium` : le script utilise le Google Chrome déjà installé sur le poste. Playwright documente l’utilisation du canal Chrome existant via `channel="chrome"`. [Documentation officielle](https://playwright.dev/python/docs/browsers#google-chrome--microsoft-edge)
 
 Au premier lancement, le script demande l’URL, les textes des boutons, le titre de l’environnement, le chemin et le nom de la variable distants, le nom de la variable locale, ainsi que la commande finale. Cette configuration non secrète est conservée dans `~/.devx-opencode.conf` et peut être supprimée pour refaire l’assistant.
 

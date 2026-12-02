@@ -39,7 +39,7 @@ from pathlib import Path
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
-    print("Playwright est requis. Installation : python3 -m pip install playwright && python3 -m playwright install chromium")
+    print("Playwright est requis. Installation : python3 -m pip install playwright")
     raise SystemExit(1)
 
 url, launch_button, environment_title, start_button, remote_file, remote_variable, local_variable, server_command = sys.argv[1:]
