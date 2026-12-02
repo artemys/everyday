@@ -4,7 +4,9 @@ Sur le Mac du travail :
 
 ```zsh
 chmod +x start-opencode.sh
-python3 -m pip install --user playwright
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install playwright
 ./start-opencode.sh
 ```
 
